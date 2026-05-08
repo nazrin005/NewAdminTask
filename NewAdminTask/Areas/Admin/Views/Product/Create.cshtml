@@ -1,0 +1,39 @@
+﻿@model Product
+<div>
+    <h2>Create Product</h2>
+    <form asp-controller="Product" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input asp-for="@Model.Title" type="text" class="form-control" id="title" placeholder="Enter title">   
+             <span asp-validation-for="@Model.Title" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+                <label for="desc">Description</label>
+                <input asp-for="@Model.Description" type="text" class="form-control" id="description" placeholder="Enter description">
+                    <span asp-validation-for="@Model.Description" class="text-danger"></span>
+        </div>
+                <div class="form-group">
+                    <label for="desc">Price</label>
+                    <input asp-for="@Model.Price" type="text" class="form-control" id="description" placeholder="Enter price">
+                        <span asp-validation-for="@Model.Price" class="text-danger"></span>
+                    </div>
+        <div class="form-group">
+                    <label for="image">Image</label>
+                    <input asp-for="@Model.ImageFile" type="file" class="form-control" id="image" placeholder="Enter image">
+                            <span asp-validation-for="@Model.ImageFile" class="text-danger"></span>
+        </div>
+        <div>
+                        <select asp-for="CategoryId" class="form-select" aria-label="Default select example">
+                            <option selected disabled>Select Category</option>
+                @{
+                    foreach(Category category in ViewBag.Categories)
+                    {
+                                    <option value="@category.Id">@category.Name</option>
+                    }
+                }                    
+                        </select>
+                        <span asp-validation-for="@Model.Category" class="text-danger"></span>
+                        </div>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </form>
+       </div>
